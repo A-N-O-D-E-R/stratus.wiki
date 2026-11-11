@@ -41,11 +41,9 @@ loses them.
 
 ### From source
 
-JDK 25 and Docker. The virtualization SDK is built from source first:
+JDK 25 and Docker (the virtualization SDK comes from Maven Central):
 
 ```bash
-git clone -b feat/proxmox-volumes https://github.com/A-N-O-D-E-R/JoePenShip.git virtualization-sdk
-(cd virtualization-sdk && ./mvnw -q -DskipTests -pl virtualization-spring-boot-starter -am install)
 docker compose up -d                       # dev Postgres on :5433
 cd backend && ./mvnw spring-boot:run       # same environment variables as above
 ```

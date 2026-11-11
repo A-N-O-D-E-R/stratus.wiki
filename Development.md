@@ -1,15 +1,13 @@
 # Development
 
 ```bash
-# The virtualization SDK (until it is published)
-git clone -b feat/proxmox-volumes https://github.com/A-N-O-D-E-R/JoePenShip.git ../virtualization-sdk
-(cd ../virtualization-sdk && ./mvnw -q -DskipTests -pl virtualization-spring-boot-starter -am install)
-
 cd backend
 ./mvnw test          # Postgres and Garage run as Testcontainers (needs Docker)
 ```
 
-JDK 25 is required (`sdk env` reads `.sdkmanrc`). A change is done when `./mvnw test` passes. Conventions are in
+JDK 25 is required (`sdk env` reads `.sdkmanrc`). The virtualization SDK
+(`io.github.a-n-o-d-e-r:virtualization-spring-boot-starter`) comes from Maven Central; to work on both at once,
+`./mvnw install` a SNAPSHOT of the SDK and point `backend/pom.xml` at it. A change is done when `./mvnw test` passes. Conventions are in
 [AGENTS.md](https://github.com/A-N-O-D-E-R/stratus/blob/main/AGENTS.md): botocore models instead of hand-written
 shapes, Liquibase changesets for the schema, a real-SDK test for each new operation.
 
